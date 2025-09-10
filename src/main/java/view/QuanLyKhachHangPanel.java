@@ -5,8 +5,11 @@
 
 package view;
 
+import model.KhachHang;
+import model.KhachHangDao;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import java.util.List;
 
 /**
  *
@@ -15,8 +18,10 @@ import javax.swing.table.DefaultTableModel;
 public class QuanLyKhachHangPanel extends javax.swing.JPanel {
 
     /** Creates new form QuanLyKhachHangPanel */
+  
     public QuanLyKhachHangPanel() {
         initComponents();
+        KhoiTaoDuLieu();
     }
 
     /** This method is called from within the constructor to
@@ -29,7 +34,7 @@ public class QuanLyKhachHangPanel extends javax.swing.JPanel {
     txtHoTen.setText("");
     txtSDT.setText("");
     txtDiaChi.setText("");
-    tblQLKhachHang.clearSelection();
+    tblKhachHang.clearSelection();
 }
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -42,7 +47,7 @@ public class QuanLyKhachHangPanel extends javax.swing.JPanel {
         btnXoa = new javax.swing.JButton();
         btnSua = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblQLKhachHang = new javax.swing.JTable();
+        tblKhachHang = new javax.swing.JTable();
         txtHoTen = new javax.swing.JTextField();
         txtSDT = new javax.swing.JTextField();
         txtDiaChi = new javax.swing.JTextField();
@@ -84,7 +89,7 @@ public class QuanLyKhachHangPanel extends javax.swing.JPanel {
             }
         });
 
-        tblQLKhachHang.setModel(new javax.swing.table.DefaultTableModel(
+        tblKhachHang.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null},
                 {null, null, null},
@@ -94,7 +99,7 @@ public class QuanLyKhachHangPanel extends javax.swing.JPanel {
                 "Họ Tên", "Số Điện Thoại", "Địa Chỉ"
             }
         ));
-        jScrollPane1.setViewportView(tblQLKhachHang);
+        jScrollPane1.setViewportView(tblKhachHang);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -158,8 +163,8 @@ public class QuanLyKhachHangPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSuaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSuaActionPerformed
-        DefaultTableModel model = (DefaultTableModel) tblQLKhachHang.getModel();
-    int selectedRow = tblQLKhachHang.getSelectedRow();
+        DefaultTableModel model = (DefaultTableModel) tblKhachHang.getModel();
+    int selectedRow = tblKhachHang.getSelectedRow();
 
     if(selectedRow == -1) {
         JOptionPane.showMessageDialog(this, "Vui lòng chọn khách hàng cần sửa!");
@@ -176,7 +181,7 @@ public class QuanLyKhachHangPanel extends javax.swing.JPanel {
 
     private void btnThemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnThemActionPerformed
                                       
-    DefaultTableModel model = (DefaultTableModel) tblQLKhachHang.getModel();
+    DefaultTableModel model = (DefaultTableModel) tblKhachHang.getModel();
     String tenKH = txtHoTen.getText().trim();
     String sdt   = txtSDT.getText().trim();
     String diaChi= txtDiaChi.getText().trim();
@@ -192,8 +197,8 @@ public class QuanLyKhachHangPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnThemActionPerformed
 
     private void btnXoaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnXoaActionPerformed
-        DefaultTableModel model = (DefaultTableModel) tblQLKhachHang.getModel();
-    int selectedRow = tblQLKhachHang.getSelectedRow();
+        DefaultTableModel model = (DefaultTableModel) tblKhachHang.getModel();
+    int selectedRow = tblKhachHang.getSelectedRow();
 
     if(selectedRow == -1) {
         JOptionPane.showMessageDialog(this, "Vui lòng chọn khách hàng cần xóa!");
@@ -215,10 +220,31 @@ public class QuanLyKhachHangPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tblQLKhachHang;
+    private javax.swing.JTable tblKhachHang;
     private javax.swing.JTextField txtDiaChi;
     private javax.swing.JTextField txtHoTen;
     private javax.swing.JTextField txtSDT;
     // End of variables declaration//GEN-END:variables
+
+    private void KhoiTaoDuLieu() {
+    List<KhachHang> dsKhachHang = KhachHangDao.getAll();
+
+    // Tạo model với tiêu đề cột
+    String[] columnNames = {"Mã KH", "Tên Khách Hàng", "Địa Chỉ", "Số Điện Thoại"};
+    DefaultTableModel model = new DefaultTableModel(columnNames, 0);
+
+    // Đổ dữ liệu vào model
+    for (KhachHang kh : dsKhachHang) {
+        model.addRow(new Object[]{
+            kh.getMaKhachHang(),
+            kh.getHoTen(),
+            kh.getDiaChi(),
+            kh.getSoDienThoai()
+        });
+    }
+
+    // Gán model cho bảng
+    tblKhachHang.setModel(model);
+    }
 
 }
